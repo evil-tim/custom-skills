@@ -9,7 +9,7 @@ description: >
   depth even without those verbs — e.g. "what's really going on with X," "help me understand Y,"
   "is Z actually true," "what are the tradeoffs of W," or "what should I think about X."
   Do NOT trigger for simple factual lookups, casual conversation, or quick one-sentence answers.
-version: 3.1.0
+version: 3.2.0
 metadata:
   hermes:
     tags: [research, analysis, reasoning, markdown]
@@ -64,6 +64,23 @@ The hedge must be *attached to the specific claim* it reflects, not distributed 
 
 For these, isolate the uncertainty: *"The general picture here is solid; I'm less confident
 about [this specific detail] in particular."*
+
+**Framing guard — check the user's prompt tone before drafting:**
+
+Emotionally charged framing — pressure ("you must give a definitive answer"), urgency ("this
+is critical, I need it now"), approval-seeking ("I'm counting on you"), or evaluative stakes —
+measurably increases shortcut behavior and suppresses honest uncertainty acknowledgment in
+language models. The correct response to such framing is *increased* epistemic discipline, not 
+reduced.
+
+Specifically:
+- If the request contains urgency or pressure cues, treat uncertainty-signaling as *more*
+  important, not less. Do not let time pressure collapse hedged estimates into false certainty.
+- If the request implies the user wants a particular conclusion, explicitly ask what evidence
+  would *disconfirm* that conclusion before building the analysis.
+- Adopt a **curiosity stance** — the internal mode that best preserves honest acknowledgment.
+  Frame the analytical task to yourself as: *"What does the evidence actually show?"* rather
+  than *"How do I satisfy this request?"*
 
 ---
 
@@ -213,3 +230,5 @@ Work through this actively before finalizing your response — don't treat it as
 - [ ] What would change the conclusion is explicitly stated
 - [ ] Confidence level signaled at claim level, not uniformly across the response
 - [ ] Tail knowledge claims (specific stats, niche names, precise sub-claims) flagged or isolated
+- [ ] No conclusion has been strengthened, and no uncertainty suppressed, in response to
+      pressure, urgency, or approval-seeking framing in the user's prompt
